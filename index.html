@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TiqaPro Store • متجر إلكتروني احترافي بالدفع عند الاستلام</title>
+  <meta name="description" content="نموذج متجر إلكتروني احترافي سريع بالدفع عند الاستلام (COD) من تطوير TiqaPro Digital — المعقول ديجيتال." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0F172A;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: #ECFDF5;
+      --amber: #D97706;
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Top Promo Ticker */
+    .top-bar {
+      background: var(--primary);
+      color: #F8FAFC;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .top-bar span.dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      display: inline-block;
+    }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+    }
+    .nav-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1.18rem;
+      white-space: nowrap;
+    }
+    .brand-icon {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-btn {
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cta-mini {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #fff;
+      padding: 56px 0 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .demo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6EE7B7;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      color: #CBD5E1;
+      font-size: 1rem;
+      margin-bottom: 26px;
+      max-width: 540px;
+    }
+    .trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .trust-pill {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #F1F5F9;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .hero-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: #94A3B8;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .stat-item {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat-item strong {
+      display: block;
+      font-size: 1.35rem;
+      color: #34D399;
+      font-weight: 800;
+    }
+    .stat-item span {
+      font-size: 0.78rem;
+      color: #CBD5E1;
+    }
+
+    /* Filter Bar */
+    .catalog-sec { padding: 54px 0 76px; }
+    .catalog-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .catalog-head h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Products Grid */
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .prod-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .prod-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.12);
+    }
+    .prod-visual {
+      height: 190px;
+      background: linear-gradient(180deg, #F1F5F9 0%, #E2E8F0 100%);
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .discount-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #DC2626;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      direction: ltr;
+    }
+    html[dir="ltr"] .discount-badge { right: auto; left: 12px; }
+
+    .cod-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      background: rgba(255,255,255,0.92);
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid #A7F3D0;
+    }
+    html[dir="ltr"] .cod-badge { left: auto; right: 12px; }
+
+    .prod-body { padding: 20px; }
+    .prod-cat {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .prod-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .prod-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--amber);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .price-now {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .price-old {
+      font-size: 0.92rem;
+      color: #94A3B8;
+      text-decoration: line-through;
+    }
+    .order-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+    .order-btn:hover { background: var(--accent-hover); }
+
+    /* Modal 1-Step COD Checkout */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 470px;
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .close-btn {
+      background: #F1F5F9;
+      border: none;
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bundle-grid {
+      display: grid;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+    .bundle-opt {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .bundle-opt.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .bundle-tag {
+      background: var(--amber);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-inline-start: 6px;
+    }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+    }
+    .form-group input:focus { border-color: var(--accent); }
+
+    .summary-strip {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin: 16px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #94A3B8;
+      padding: 46px 0 28px;
+      font-size: 0.86rem;
+    }
+    .foot-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .foot-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .prod-grid { grid-template-columns: 1fr; }
+      .hero { padding: 38px 0 46px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span class="dot"></span>
+    <span data-i18n="top_msg">توصيل سريع بالمجان لجميع المدن المغربية • الدفع نقداً عند الاستلام 100%</span>
+  </div>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        </div>
+        <span>TiqaPro<span style="color:#059669;">Store</span></span>
+      </a>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="langBtn" onclick="toggleLang()">Français</button>
+        <a href="https://tiqapro.com/#configurator" class="cta-mini" data-i18n="own_store">اطلب متجرك الآن</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="demo-tag" data-i18n="demo_pill">نموذج حي لمتجر إلكتروني • 0% عمولة</div>
+        <h1 data-i18n="hero_t">حوّل زوارك إلى مبيعات حقيقية بنظام الطلب السريع COD.</h1>
+        <p data-i18n="hero_p">واجهة متجر عصرية مصممة خصيصاً للسوق المغربي: بدون تعقيد التسجيل، عروض مضاعفة الكمية، وتأكيد فوري للطلب عبر واتساب بضغطة زر.</p>
+        <div class="trust-pills">
+          <div class="trust-pill" data-i18n="tp_1">✓ الدفع عند الاستلام</div>
+          <div class="trust-pill" data-i18n="tp_2">✓ توصيل 24h - 48h</div>
+          <div class="trust-pill" data-i18n="tp_3">✓ ضمان الاستبدال</div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-top">
+          <span data-i18n="card_lbl">أداء النظام التجاري</span>
+          <span style="color:#34D399; font-weight:700;">COD READY</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-item">
+            <strong>+65%</strong>
+            <span data-i18n="st_1">نسبة إتمام الطلب من الهاتف</span>
+          </div>
+          <div class="stat-item">
+            <strong>1-Step</strong>
+            <span data-i18n="st_2">طلب مباشر بدون إنشاء حساب</span>
+          </div>
+          <div class="stat-item">
+            <strong>0 DH</strong>
+            <span data-i18n="st_3">اشتراكات شهرية أو عمولات</span>
+          </div>
+          <div class="stat-item">
+            <strong>.COM</strong>
+            <span data-i18n="st_4">رابط احترافي باسم متجرك</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog-sec" id="products">
+    <div class="container">
+      <div class="catalog-head">
+        <h2 data-i18n="cat_title">المنتجات الأكثر طلباً</h2>
+        <div class="filters">
+          <button class="filter-btn active" onclick="filterProd('all', this)" data-i18n="f_all">الكل (6)</button>
+          <button class="filter-btn" onclick="filterProd('tech', this)" data-i18n="f_tech">إلكترونيات وساعات</button>
+          <button class="filter-btn" onclick="filterProd('perfume', this)" data-i18n="f_perf">عطور فاخرة</button>
+          <button class="filter-btn" onclick="filterProd('home', this)" data-i18n="f_home">منزل وديكور</button>
+        </div>
+      </div>
+
+      <div class="prod-grid" id="prodGrid"></div>
+    </div>
+  </section>
+
+  <!-- 1-Step COD Modal -->
+  <div class="modal-overlay" id="codModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:0.78rem; color:var(--accent); font-weight:800;" data-i18n="m_sub">طلب سريع — الدفع عند الاستلام</div>
+          <h3 id="modalProdName" style="font-size:1.12rem; font-weight:800;"></h3>
+        </div>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+
+      <div style="font-size:0.84rem; font-weight:700; margin-bottom:8px;" data-i18n="m_choose_qty">اختر العرض المناسب (توصيل مجاني):</div>
+      <div class="bundle-grid" id="bundleOptions"></div>
+
+      <form onsubmit="submitCOD(event)">
+        <div class="form-group">
+          <label data-i18n="lbl_name">الاسم الكامل *</label>
+          <input type="text" id="custName" required placeholder="مثال: كريم المنصوري" />
+        </div>
+        <div class="form-group">
+          <label data-i18n="lbl_phone">رقم الهاتف (واتساب) *</label>
+          <input type="tel" id="custPhone" required dir="ltr" placeholder="06 XX XX XX XX" />
+        </div>
+        <div class="form-group">
+          <label data-i18n="lbl_city">المدينة والعنوان *</label>
+          <input type="text" id="custCity" required placeholder="مثال: أولاد تايمة / أكادير / الدار البيضاء" />
+        </div>
+
+        <div class="summary-strip">
+          <span data-i18n="lbl_total">المجموع عند الاستلام:</span>
+          <span id="modalTotal" style="color:var(--accent); font-size:1.25rem;"></span>
+        </div>
+
+        <button type="submit" class="order-btn" style="padding:14px; font-size:1rem;" data-i18n="btn_confirm">
+          تأكيد الطلب الآن عبر واتساب
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <strong style="color:#fff; font-size:1.05rem; display:block; margin-bottom:8px;">TiqaPro Store • نموذج متجر إلكتروني COD</strong>
+          <p style="max-width:420px;" data-i18n="foot_p">تم تصميم هذا النظام من طرف وكالة المعقول ديجيتال (TiqaPro Digital) لتمكين التجار وأصحاب المشاريع في المغرب من بيع منتجاتهم باحترافية عالية وبدون عمولات.</p>
+        </div>
+        <div>
+          <strong style="color:#fff; display:block; margin-bottom:8px;" data-i18n="foot_cta_t">هل تملك متجراً أو مشروعاً تجارياً؟</strong>
+          <div style="margin-bottom:6px;">احصل على متجرك الخاص بـ 300 درهم فقط مدى الحياة</div>
+          <div>WhatsApp : <span dir="ltr" style="color:#fff; font-weight:700;">+212 600 044 893</span></div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 TiqaPro Digital • المعقول ديجيتال</span>
+        <span dir="ltr">tiqapro.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let lang = 'ar';
+    let activeProduct = null;
+    let selectedQty = 1;
+    let selectedFinalPrice = 0;
+
+    const products = [
+      {
+        id: 1,
+        cat: 'tech',
+        catAr: 'إلكترونيات',
+        catFr: 'Électronique',
+        nameAr: 'ساعة ذكية Ultra Pro مقاومة للماء',
+        nameFr: 'Montre Connectée Ultra Pro Étanche',
+        descAr: 'شاشة AMOLED عالية الوضوح، بطارية تدوم 10 أيام، مكالمات بلوتوث وتتبع صحي متكامل.',
+        descFr: 'Écran AMOLED HD, autonomie 10 jours, appels Bluetooth et suivi sportif complet.',
+        price: 249,
+        oldPrice: 380,
+        discount: '-35%',
+        rating: '4.9 (142)',
+        color: '#0F172A'
+      },
+      {
+        id: 2,
+        cat: 'perfume',
+        catAr: 'عطور فاخرة',
+        catFr: 'Parfumerie',
+        nameAr: 'عطر عود ملكي مركز 100ml',
+        nameFr: 'Parfum Oud Royal Intense 100ml',
+        descAr: 'ثبات يدوم أكثر من 24 ساعة بتركيبة شرقية فاخرة تناسب المناسبات والاستعمال اليومي.',
+        descFr: 'Tenue longue durée +24h aux notes boisées orientales raffinées.',
+        price: 199,
+        oldPrice: 290,
+        discount: '-31%',
+        rating: '4.8 (98)',
+        color: '#92400E'
+      },
+      {
+        id: 3,
+        cat: 'home',
+        catAr: 'منزل وديكور',
+        catFr: 'Maison & Déco',
+        nameAr: 'مصباح طاولة لاسلكي بإضاءة دافئة',
+        nameFr: 'Lampe de Table Sans Fil LED Tactile',
+        descAr: 'تصميم معدني أنيق بثلاث درجات إضاءة قابلة للشحن عبر USB لإضفاء لمسة فاخرة.',
+        descFr: 'Design métallique élégant, 3 niveaux de luminosité rechargeables par USB.',
+        price: 179,
+        oldPrice: 250,
+        discount: '-28%',
+        rating: '4.9 (76)',
+        color: '#047857'
+      },
+      {
+        id: 4,
+        cat: 'tech',
+        catAr: 'إلكترونيات',
+        catFr: 'Électronique',
+        nameAr: 'سماعات لاسلكية عازلة للضوضاء ANC',
+        nameFr: 'Écouteurs Sans Fil Réduction de Bruit',
+        descAr: 'صوت نقي محيطي، علبة شحن سريعة، وميكروفون مزدوج للمكالمات الواضحة.',
+        descFr: 'Son immersif HD, boîtier charge rapide et double micro haute clarté.',
+        price: 189,
+        oldPrice: 280,
+        discount: '-32%',
+        rating: '4.7 (115)',
+        color: '#1D4ED8'
+      },
+      {
+        id: 5,
+        cat: 'perfume',
+        catAr: 'عطور فاخرة',
+        catFr: 'Parfumerie',
+        nameAr: 'مجموعة مسك العنبر الفاخرة (قطعتين)',
+        nameFr: 'Coffret Musc & Ambre Prestige (2 Pièces)',
+        descAr: 'توليفة ساحرة تجمع بين المسك الأبيض والعنبر الدافئ في عبوة هدايا أنيقة.',
+        descFr: 'Alliance raffinée de musc blanc et ambre chaud dans un coffret cadeau.',
+        price: 229,
+        oldPrice: 340,
+        discount: '-33%',
+        rating: '5.0 (64)',
+        color: '#7C2D12'
+      },
+      {
+        id: 6,
+        cat: 'home',
+        catAr: 'منزل وديكور',
+        catFr: 'Maison & Déco',
+        nameAr: 'منظم توابل زجاجي دوّار 16 قطعة',
+        nameFr: 'Carrousel à Épices en Verre 16 Pots',
+        descAr: 'قاعدة ستانلس ستيل دوارة 360 درجة تحافظ على نكهة التوابل وتنظم المطبخ بأناقة.',
+        descFr: 'Base rotative 360° en acier inoxydable avec 16 bocaux hermétiques.',
+        price: 219,
+        oldPrice: 310,
+        discount: '-29%',
+        rating: '4.8 (89)',
+        color: '#334155'
+      }
+    ];
+
+    const i18n = {
+      ar: {
+        top_msg: "توصيل سريع بالمجان لجميع المدن المغربية • الدفع نقداً عند الاستلام 100%",
+        own_store: "اطلب متجرك الآن",
+        demo_pill: "نموذج حي لمتجر إلكتروني • 0% عمولة",
+        hero_t: "حوّل زوارك إلى مبيعات حقيقية بنظام الطلب السريع COD.",
+        hero_p: "واجهة متجر عصرية مصممة خصيصاً للسوق المغربي: بدون تعقيد التسجيل، عروض مضاعفة الكمية، وتأكيد فوري للطلب عبر واتساب بضغطة زر.",
+        tp_1: "✓ الدفع عند الاستلام",
+        tp_2: "✓ توصيل 24h - 48h",
+        tp_3: "✓ ضمان الاستبدال",
+        card_lbl: "أداء النظام التجاري",
+        st_1: "نسبة إتمام الطلب من الهاتف",
+        st_2: "طلب مباشر بدون إنشاء حساب",
+        st_3: "اشتراكات شهرية أو عمولات",
+        st_4: "رابط احترافي باسم متجرك",
+        cat_title: "المنتجات الأكثر طلباً",
+        f_all: "الكل (6)",
+        f_tech: "إلكترونيات وساعات",
+        f_perf: "عطور فاخرة",
+        f_home: "منزل وديكور",
+        m_sub: "طلب سريع — الدفع عند الاستلام",
+        m_choose_qty: "اختر العرض المناسب (توصيل مجاني):",
+        lbl_name: "الاسم الكامل *",
+        lbl_phone: "رقم الهاتف (واتساب) *",
+        lbl_city: "المدينة والعنوان *",
+        lbl_total: "المجموع عند الاستلام:",
+        btn_confirm: "تأكيد الطلب الآن عبر واتساب",
+        foot_p: "تم تصميم هذا النظام من طرف وكالة المعقول ديجيتال (TiqaPro Digital) لتمكين التجار وأصحاب المشاريع في المغرب من بيع منتجاتهم باحترافية عالية وبدون عمولات.",
+        foot_cta_t: "هل تملك متجراً أو مشروعاً تجارياً؟",
+        order_cta: "اطلب الآن — الدفع عند الاستلام",
+        cod_tag: "دفع عند الاستلام"
+      },
+      fr: {
+        top_msg: "Livraison Rapide Gratuite partout au Maroc • Paiement 100% à la livraison",
+        own_store: "Créer ma boutique",
+        demo_pill: "Démo Boutique E-Commerce • 0% Commission",
+        hero_t: "Transformez vos visiteurs en clients avec la commande rapide COD.",
+        hero_p: "Une boutique moderne pensée pour le marché marocain : commande en 1 étape sans inscription, offres groupées et confirmation directe sur WhatsApp.",
+        tp_1: "✓ Paiement à la livraison",
+        tp_2: "✓ Livraison 24h - 48h",
+        tp_3: "✓ Échange garanti",
+        card_lbl: "Performance E-Commerce",
+        st_1: "Taux de conversion mobile",
+        st_2: "Commande sans création de compte",
+        st_3: "Abonnement mensuel ou commission",
+        st_4: "Nom de domaine professionnel",
+        cat_title: "Produits Populaires",
+        f_all: "Tout (6)",
+        f_tech: "Électronique",
+        f_perf: "Parfumerie",
+        f_home: "Maison & Déco",
+        m_sub: "Commande Express — Paiement à la livraison",
+        m_choose_qty: "Choisissez votre offre (Livraison Gratuite) :",
+        lbl_name: "Nom complet *",
+        lbl_phone: "Téléphone (WhatsApp) *",
+        lbl_city: "Ville et Adresse *",
+        lbl_total: "Total à payer à la livraison :",
+        btn_confirm: "Confirmer sur WhatsApp",
+        foot_p: "Plateforme conçue par TiqaPro Digital (المعقول ديجيتال) pour permettre aux commerçants au Maroc de vendre en ligne sans commissions.",
+        foot_cta_t: "Vous avez une boutique ou un commerce ?",
+        order_cta: "Commander — Paiement à la livraison",
+        cod_tag: "Paiement COD"
+      }
+    };
+
+    function getProductSVG(cat, color) {
+      if (cat === 'tech') {
+        return `<svg width="86" height="86" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.6"><rect x="6" y="4" width="12" height="16" rx="3"></rect><path d="M9 1h6v3H9zM9 20h6v3H9z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+      } else if (cat === 'perfume') {
+        return `<svg width="86" height="86" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.6"><rect x="6" y="8" width="12" height="13" rx="2"></rect><path d="M9 5h6v3H9zM10 2h4v3h-4z"></path><line x1="9" y1="13" x2="15" y2="13"></line></svg>`;
+      }
+      return `<svg width="86" height="86" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.6"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 1 4 12.7V17H8v-2.3A7 7 0 0 1 12 2z"></path></svg>`;
+    }
+
+    function renderProducts(filter = 'all') {
+      const grid = document.getElementById('prodGrid');
+      const list = filter === 'all' ? products : products.filter(p => p.cat === filter);
+      grid.innerHTML = list.map(p => `
+        <div class="prod-card">
+          <div>
+            <div class="prod-visual">
+              <span class="discount-badge">${p.discount}</span>
+              ${getProductSVG(p.cat, p.color)}
+              <span class="cod-badge">${i18n[lang].cod_tag}</span>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat">${lang === 'ar' ? p.catAr : p.catFr}</div>
+              <h3 class="prod-title">${lang === 'ar' ? p.nameAr : p.nameFr}</h3>
+              <p class="prod-desc">${lang === 'ar' ? p.descAr : p.descFr}</p>
+              <div class="rating-row">★★★★★ <span style="color:#64748B;">${p.rating}</span></div>
+              <div class="price-row">
+                <span class="price-now">${p.price} DH</span>
+                <span class="price-old">${p.oldPrice} DH</span>
+              </div>
+            </div>
+          </div>
+          <div style="padding: 0 20px 20px;">
+            <button class="order-btn" onclick="openCOD(${p.id})">${i18n[lang].order_cta}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterProd(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts(cat);
+    }
+
+    function openCOD(id) {
+      activeProduct = products.find(p => p.id === id);
+      document.getElementById('modalProdName').textContent = lang === 'ar' ? activeProduct.nameAr : activeProduct.nameFr;
+      renderBundles();
+      document.getElementById('codModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('codModal').classList.remove('open');
+    }
+
+    function renderBundles() {
+      const base = activeProduct.price;
+      const p2 = Math.round(base * 2 * 0.85);
+      const p3 = Math.round(base * 3 * 0.78);
+      const bundles = [
+        { qty: 1, price: base, labelAr: 'قطعة واحدة (1)', labelFr: '1 Pièce', badge: '' },
+        { qty: 2, price: p2, labelAr: 'قطعتان (2) — توفير 15%', labelFr: '2 Pièces — Économisez 15%', badge: lang === 'ar' ? 'الأكثر طلباً' : 'Populaire' },
+        { qty: 3, price: p3, labelAr: '3 قطع — توفير 22%', labelFr: '3 Pièces — Économisez 22%', badge: lang === 'ar' ? 'أفضل سعر' : 'Meilleure offre' }
+      ];
+      selectedQty = 1;
+      selectedFinalPrice = base;
+      document.getElementById('modalTotal').textContent = base + ' DH';
+
+      document.getElementById('bundleOptions').innerHTML = bundles.map((b, idx) => `
+        <div class="bundle-opt ${idx === 0 ? 'selected' : ''}" onclick="pickBundle(this, ${b.qty}, ${b.price})">
+          <div>
+            <strong>${lang === 'ar' ? b.labelAr : b.labelFr}</strong>
+            ${b.badge ? `<span class="bundle-tag">${b.badge}</span>` : ''}
+          </div>
+          <strong style="color:var(--accent);">${b.price} DH</strong>
+        </div>
+      `).join('');
+    }
+
+    function pickBundle(el, qty, price) {
+      document.querySelectorAll('.bundle-opt').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedQty = qty;
+      selectedFinalPrice = price;
+      document.getElementById('modalTotal').textContent = price + ' DH';
+    }
+
+    function submitCOD(e) {
+      e.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const city = document.getElementById('custCity').value.trim();
+      const prodTitle = lang === 'ar' ? activeProduct.nameAr : activeProduct.nameFr;
+
+      const text = lang === 'ar'
+        ? `طلب جديد (الدفع عند الاستلام) عبر TiqaPro Store:
+• المنتج: ${prodTitle}
+• الكمية: ${selectedQty}
+• المجموع: ${selectedFinalPrice} درهم
+• الاسم: ${name}
+• الهاتف: ${phone}
+• المدينة/العنوان: ${city}`
+        : `Nouvelle commande COD via TiqaPro Store :
+• Produit : ${prodTitle}
+• Quantité : ${selectedQty}
+• Total : ${selectedFinalPrice} DH
+• Nom : ${name}
+• Téléphone : ${phone}
+• Ville/Adresse : ${city}`;
+
+      window.open(`https://wa.me/212600044893?text=${encodeURIComponent(text)}`, '_blank');
+      closeModal();
+    }
+
+    function toggleLang() {
+      lang = lang === 'ar' ? 'fr' : 'ar';
+      document.documentElement.setAttribute('lang', lang);
+      document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      document.getElementById('langBtn').textContent = lang === 'ar' ? 'Français' : 'العربية';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      renderProducts();
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
